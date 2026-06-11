@@ -1,0 +1,104 @@
+{
+  "name": "fc-goctl",
+  "displayName": "fc-goctl",
+  "description": "goctl vscode plugin",
+  "author": "fc-code",
+  "version": "0.0.1",
+  "publisher": "fc-code",
+  "icon": "./logo.png",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fc-goctl.createApiFile",
+        "title": "Goctl: 创建 .api 文件"
+      },
+      {
+        "command": "fc-goctl.createProtoFile",
+        "title": "Goctl: 创建 .proto 文件"
+      },
+      {
+        "command": "fc-goctl.generateApiCode",
+        "title": "Goctl: 生成 API 代码"
+      },
+      {
+        "command": "fc-goctl.generateRpcCode",
+        "title": "Goctl: 生成 RPC 代码"
+      },
+      {
+        "command": "fc-goctl.generateModelCode",
+        "title": "Goctl: 生成 Model 代码"
+      },
+      {
+        "command": "fc-goctl.generateSwagger",
+        "title": "Goctl: 创建 swagger 文件"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "fc-goctl.createApiFile",
+          "when": "explorerResourceIsFolder",
+          "group": "goctl@1"
+        },
+        {
+          "command": "fc-goctl.createProtoFile",
+          "when": "explorerResourceIsFolder",
+          "group": "goctl@2"
+        },
+        {
+          "command": "fc-goctl.generateApiCode",
+          "when": "resourceExtname == .api",
+          "group": "goctl@3"
+        },
+        {
+          "command": "fc-goctl.generateRpcCode",
+          "when": "resourceExtname == .proto",
+          "group": "goctl@4"
+        },
+        {
+          "command": "fc-goctl.generateModelCode",
+          "when": "resourceExtname == .yaml || resourceExtname == .yml",
+          "group": "goctl@5"
+        },
+        {
+          "command": "fc-goctl.generateSwagger",
+          "when": "resourceExtname == .api",
+          "group": "goctl@6"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run bundle",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js",
+    "package": "pnpm run bundle && pnpm exec vsce package --no-dependencies",
+    "publish": "pnpm run bundle && pnpm exec vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.105.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  }
+}
